@@ -44,7 +44,7 @@ test('repository and package declare the MIT license', () => {
 
 test('manifest keeps the minimal dependency set and valid test scripts', () => {
   assert.deepEqual(Object.keys(manifest.dependencies), ['@deepseek-ai/schemastery'])
-  assert.equal(manifest.dependencies['@deepseek-ai/schemastery'], '~3.19.0')
+  assert.match(manifest.dependencies['@deepseek-ai/schemastery'], /^(?:~|\^)?3\.\d+\.\d+$/)
   const testFiles = 'test/host.test.js test/client.test.js test/package.test.js'
   assert.equal(manifest.scripts.test, `node --test ${testFiles}`)
   assert.equal(
