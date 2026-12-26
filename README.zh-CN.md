@@ -70,6 +70,14 @@ theme/
 ├── docs/
 │   ├── DETAIL.md          # 中文详情文档
 │   └── DETAIL.en.md       # 英文详情文档
+├── test/
+│   ├── client.test.js     # 选择页、配色、持久化与清理
+│   ├── host.test.js       # 配置 schema 与设置页归属
+│   ├── package.test.js    # 包清单、locale 与图标契约
+│   ├── helpers/
+│   │   └── client-harness.js # VM 加载器与 DSH 服务假实现
+│   └── fixtures/
+│       └── full-palette-tokens.json # 完整配色逐 token 基准
 ├── README.md              # 英文指南
 ├── README.zh-CN.md        # 本中文指南
 ├── AGENTS.md              # 仓库维护与验证约定

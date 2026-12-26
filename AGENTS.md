@@ -18,6 +18,7 @@
 | `cordis.patch.yml` | bundle patch：插入 `id: theme-pack`、`name: @local/dsh-theme-pack` 的插件行 |
 | `locale/en.json`、`locale/zh.json` | 插件列表/详情页元数据；`meta.detail` 指向双语文档 |
 | `package.json`、`pnpm-lock.yaml` | 包身份、DSH bundle/client 声明与锁定依赖 |
+| `test/*.test.js`、`test/helpers/client-harness.js` | Node 内置测试与 Client VM/DSH 服务假实现；不属于发布文件 |
 | `docs/DETAIL*.md` | 用户可见的主题范围、已知限制与卸载说明 |
 
 ### 不能无意改动的接线
@@ -66,16 +67,15 @@ npx --yes pnpm@11.28.5 install --frozen-lockfile
    - `PALETTES` 或 `QUOTA_TRAY`、`buildTokens()` / `ACCENT_TOKENS` 的 token 映射；
    - `EN` / `ZH` 字典、必要时的 `locale/*.json` 与两份 `docs/DETAIL*.md`。
 3. 替换 DSH token 名之前，先用当前运行版本的 DSH Theme token 列表核对（可用 `cordis_inspect` 的 client `Theme.listTokens`）；不要只凭旧文档猜名字。若覆盖数量或限制改变，更新两份 `DETAIL` 中的对应文字。
-4. 最小静态验证（在仓库根目录）：
+4. 自动检查（在仓库根目录）：
 
    ```powershell
-   node --check index.js
-   node --check client.js
-   node -e "for (const f of ['package.json','locale/en.json','locale/zh.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('JSON OK')"
+   npm run check
    git diff --check
    ```
 
-5. 截至本文件写入时，仓库**还没有自动测试套件或 `test` script**，不要把静态检查说成测试通过。后续添加自动测试时优先使用 Node 内置 `node:test` 并放在 `test/`，不引入第三方框架；测试落地后把实际运行命令补到本文件。
+   `npm run check` 先对 `index.js`、`client.js` 做语法检查，再运行 `test/*.test.js`；只跑测试用 `npm test`。当前 32 个测试覆盖 Host `Config`、完整配色的逐 token 基准与 Quota Tray 的 14 项覆盖、写入/失败回退/过期请求、外部更新与清理、设置页渲染/交互/只读状态、英文回退、包与 locale 契约。没有第三方测试依赖，也不需要 build。
+5. 改动行为时，在对应的 `test/*.test.js` 补回归测试。Client 测试通过 `test/helpers/client-harness.js` 里的 `window.__ModuleLoader__`、React 与 DSH 服务假实现加载真实 `client.js`；不要为了可测性把测试框架或 helper 带进运行时，也不要把它列入 `package.json` 的 `files`。`npm test` 只运行明确列出的测试文件，避免把 helper 计为测试。
 6. 运行态验证不只看日志：在 DSH 实际打开 **设置 → 主题**，确认入口可见、预期卡片选中、切换立即生效、刷新后保留，并恢复你改动过的主题选择。若无法操作界面，明确报告只完成了哪些静态/运行时检查。
 7. 文档修改保持双语同步：`README.md` 与 `README.zh-CN.md` 对照，`docs/DETAIL.en.md` 与 `docs/DETAIL.md` 对照。更新 `README` 中的项目结构树如果目录增删；更新本文件仅当工程约定变化。
 8. 提交前检查 `git diff` 和 `git status`，只暂存本次改动。pre-commit 会运行 gitleaks 与隐私/路径扫描，不要用 `--no-verify` 绕过真实命中。Commit message 用英文、祈使句，例如 `fix: keep theme layer after save failure`。
@@ -84,4 +84,4 @@ npx --yes pnpm@11.28.5 install --frozen-lockfile
 
 - 声明的兼容范围在 `package.json` 的 `engines.dsh`；实际运行版本用 DSH Runtime 查询，不要从旧文档、profile `node_modules` 或本仓库的 `package.json` 推测当前版本。
 - 当前代码曾在本机 DSH `0.3.0-rc.5` 中完成“设置 → 主题”显示与 `kimi-app` 选中态复核。升级 DSH 后应重新检查 token 名、对比度取舍与真实主题页；不要在没有证据时把新版本写入“已验证”。
-- 主题覆盖的是 DSH 私有 CSS token，可能随上游版本变化；若添加自动测试，优先锁定配置枚举、token 覆盖计数/双向配对、持久化回退、默认主题不创建覆盖层这些可稳定断言的行为，少写脆弱的整页样式快照。
+- 主题覆盖的是 DSH 私有 CSS token，可能随上游版本变化；现有测试锁定配置枚举、完整配色的逐 token 基准（`test/fixtures/full-palette-tokens.json`）、Quota Tray 的 accent-only 覆盖、持久化回退、默认主题不创建覆盖层，并检查设置页的渲染、点击、只读状态和选中态。修改配色时同步更新该 fixture 与测试，新增测试也应优先断言这些稳定行为，少写脆弱的整页样式快照。

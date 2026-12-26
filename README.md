@@ -70,6 +70,14 @@ theme/
 ├── docs/
 │   ├── DETAIL.md          # Chinese detail document
 │   └── DETAIL.en.md       # English detail document
+├── test/
+│   ├── client.test.js     # Picker, palettes, persistence, cleanup
+│   ├── host.test.js       # Config schema and settings ownership
+│   ├── package.test.js    # Manifest, locale, and icon contracts
+│   ├── helpers/
+│   │   └── client-harness.js # VM loader and DSH service fakes
+│   └── fixtures/
+│       └── full-palette-tokens.json # Golden values for every full-palette token
 ├── README.md              # This guide
 ├── README.zh-CN.md        # Chinese guide
 ├── AGENTS.md              # Repository maintenance and verification rules
