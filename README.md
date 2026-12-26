@@ -52,7 +52,11 @@ No. It only returns to the built-in palette. Disable or remove the bundle in **P
 - Colors only: backgrounds, text, borders, buttons, cards, menus, inputs, bubbles, and code-block backgrounds. Layout, fonts, radii, icon shapes, and syntax colors stay as DSH provides them. Quota Tray changes accent tokens only, so most surfaces look unchanged.
 - The three full palettes override 103 tokens each; Quota Tray overrides 14. Token names can change between DSH releases, so recheck the palette after upgrading DSH.
 - The native window title bar follows light/dark only. Themes load after sign-in, so the first paint can briefly show the default palette.
-- This is a private, local bundle; it is not published to an npm registry.
+- The package remains local-first and is not published to an npm registry.
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ## Project Structure
 
@@ -64,6 +68,7 @@ theme/
 ├── package.json           # Bundle metadata, exports, and dependencies
 ├── pnpm-lock.yaml         # Locked dependency graph
 ├── icon.svg               # Plugin icon
+├── LICENSE                # MIT License
 ├── locale/
 │   ├── en.json            # English plugin metadata
 │   └── zh.json            # Chinese plugin metadata
@@ -78,6 +83,10 @@ theme/
 │   │   └── client-harness.js # VM loader and DSH service fakes
 │   └── fixtures/
 │       └── full-palette-tokens.json # Golden values for every full-palette token
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml         # Secret scan and Node 24 checks
+│   └── dependabot.yml     # Weekly dependency updates
 ├── README.md              # This guide
 ├── README.zh-CN.md        # Chinese guide
 ├── AGENTS.md              # Repository maintenance and verification rules

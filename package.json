@@ -4,6 +4,16 @@
   "private": true,
   "type": "module",
   "description": "Theme picker for DeepSeek Harness: Claude Code, Kimi app, GitHub and Quota Tray.",
+  "license": "MIT",
+  "author": "shawn-0106t (https://github.com/shawn-0106t)",
+  "homepage": "https://github.com/shawn-0106t/dsh-theme-pack#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shawn-0106t/dsh-theme-pack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shawn-0106t/dsh-theme-pack/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

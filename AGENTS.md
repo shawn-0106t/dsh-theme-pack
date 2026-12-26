@@ -4,7 +4,7 @@
 
 ## 项目定位
 
-- 这是 DeepSeek Harness（DSH）的本地 bundle：`@local/dsh-theme-pack`，当前版本 `0.3.0`，`private: true`。
+- 这是 DeepSeek Harness（DSH）的本地 bundle：`@local/dsh-theme-pack`，当前版本 `0.3.0`。源码以 MIT 公开在 GitHub；`package.json` 保留 `private: true` 以防止误发布到 npm。
 - 它只给 DSH Web 界面增加颜色主题：**设置 → 主题** 提供 Claude Code、Kimi app、GitHub、Quota Tray 和 DSH 默认五个选项。
 - 项目没有 build 步骤，入口直接由 DSH 加载。不要擅自引入 bundler、TypeScript 编译或前端框架；新增运行文件时同步更新 `package.json` 的 `exports` 与 `files`。
 - 用户文档见 `README.md`（英文主文档）、`README.zh-CN.md`（中文）以及 `docs/DETAIL.md` / `docs/DETAIL.en.md`。不要继续堆叠重复的用户说明，系统开发约定写在本文件。
@@ -17,9 +17,10 @@
 | `client.js` | Browser 端：主题色值和 token 映射、`window.__ModuleLoader__` 注册、设置页渲染、持久化与覆盖层的应用/回退 |
 | `cordis.patch.yml` | bundle patch：插入 `id: theme-pack`、`name: @local/dsh-theme-pack` 的插件行 |
 | `locale/en.json`、`locale/zh.json` | 插件列表/详情页元数据；`meta.detail` 指向双语文档 |
-| `package.json`、`pnpm-lock.yaml` | 包身份、DSH bundle/client 声明与锁定依赖 |
+| `package.json`、`pnpm-lock.yaml`、`LICENSE` | 包身份与 MIT 声明、DSH bundle/client 声明与锁定依赖 |
 | `test/*.test.js`、`test/helpers/client-harness.js` | Node 内置测试与 Client VM/DSH 服务假实现；不属于发布文件 |
 | `docs/DETAIL*.md` | 用户可见的主题范围、已知限制与卸载说明 |
+| `.github/workflows/ci.yml`、`.github/dependabot.yml` | 公开仓库 CI 门禁与每周依赖更新 |
 
 ### 不能无意改动的接线
 
@@ -58,6 +59,15 @@ npx --yes pnpm@11.28.5 install --frozen-lockfile
 
 不要为了验证而删除用户的 profile 或旧源码备份；遇到安装/链接状态不确定时先只读检查。
 
+## 公开仓库与发布基线
+
+- GitHub 仓库为 `shawn-0106t/dsh-theme-pack`，源码采用 [MIT License](LICENSE)。贡献按同许可证提交；修改许可证或版权声明属于维护者决策。
+- `README.md` 与 `docs/DETAIL.en.md` 是英文权威文本，对应的中文文档随之同步。
+- `.github/workflows/ci.yml` 在 push 到 `main`、pull request 与手动触发时运行全历史 gitleaks 和使用 Node.js 24 的 `test` job；后者执行冻结安装、`npm run check` 与提交空白检查。Dependabot 对 npm 与 GitHub Actions 每周分组更新 patch/minor。
+- `main` 的 branch protection 要求 `test` 与 `gitleaks` 检查通过。不要用 `--no-verify`、跳过测试或强制推送绕过门禁；若上游 action 或门禁失败，先查清根因。
+- 公开仓库保持轻量：当前不维护单独的行为准则、贡献指南、安全政策、issue 模板或 PR 模板，除非维护者明确决定扩充公开协作范围。
+- 当前没有自动发布到 npm，也没有 GitHub Release 工作流。`private: true` 仍然保留；版本号只在有意的行为发布时调整。
+
 ## 修改流程与检查清单
 
 1. 先读相关代码与原始说明；保持改动集中，不顺手重排整份 `client.js` 或原始详情文档。
@@ -74,7 +84,7 @@ npx --yes pnpm@11.28.5 install --frozen-lockfile
    git diff --check
    ```
 
-   `npm run check` 先对 `index.js`、`client.js` 做语法检查，再运行 `test/*.test.js`；只跑测试用 `npm test`。当前 32 个测试覆盖 Host `Config`、完整配色的逐 token 基准与 Quota Tray 的 14 项覆盖、写入/失败回退/过期请求、外部更新与清理、设置页渲染/交互/只读状态、英文回退、包与 locale 契约。没有第三方测试依赖，也不需要 build。
+   `npm run check` 先对 `index.js`、`client.js` 做语法检查，再运行 `test/*.test.js`；只跑测试用 `npm test`。当前 33 个测试覆盖 Host `Config`、完整配色的逐 token 基准与 Quota Tray 的 14 项覆盖、写入/失败回退/过期请求、外部更新与清理、设置页渲染/交互/只读状态、英文回退、MIT 许可、包与 locale 契约。没有第三方测试依赖，也不需要 build。
 5. 改动行为时，在对应的 `test/*.test.js` 补回归测试。Client 测试通过 `test/helpers/client-harness.js` 里的 `window.__ModuleLoader__`、React 与 DSH 服务假实现加载真实 `client.js`；不要为了可测性把测试框架或 helper 带进运行时，也不要把它列入 `package.json` 的 `files`。`npm test` 只运行明确列出的测试文件，避免把 helper 计为测试。
 6. 运行态验证不只看日志：在 DSH 实际打开 **设置 → 主题**，确认入口可见、预期卡片选中、切换立即生效、刷新后保留，并恢复你改动过的主题选择。若无法操作界面，明确报告只完成了哪些静态/运行时检查。
 7. 文档修改保持双语同步：`README.md` 与 `README.zh-CN.md` 对照，`docs/DETAIL.en.md` 与 `docs/DETAIL.md` 对照。更新 `README` 中的项目结构树如果目录增删；更新本文件仅当工程约定变化。

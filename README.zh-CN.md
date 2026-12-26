@@ -52,7 +52,11 @@ npx --yes pnpm@11.28.5 install --frozen-lockfile
 - 只改颜色：背景、文字、边框、按钮、卡片、菜单、输入框、气泡、代码块背景等。布局、字体、圆角、图标形状与语法高亮保持 DSH 原样。Quota Tray 只更换强调色 token，因此多数表面看起来不变。
 - Claude Code、Kimi app、GitHub 三套完整配色各覆盖 103 个 token；Quota Tray 覆盖 14 个。token 名称可能随 DSH 版本变化，升级后需要复查。
 - 原生窗口标题栏仍只跟随浅色/深色。主题在登录后加载，首次绘制时可能短暂显示默认配色。
-- 这是私有本地 bundle，未发布到 npm registry。
+- 这个 bundle 仍以本地使用为主，未发布到 npm registry。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE) 发布。
 
 ## 项目结构
 
@@ -64,6 +68,7 @@ theme/
 ├── package.json           # bundle 元数据、导出与依赖
 ├── pnpm-lock.yaml         # 锁定依赖版本
 ├── icon.svg               # 插件图标
+├── LICENSE                # MIT 许可证
 ├── locale/
 │   ├── en.json            # 英文插件元数据
 │   └── zh.json            # 中文插件元数据
@@ -78,6 +83,10 @@ theme/
 │   │   └── client-harness.js # VM 加载器与 DSH 服务假实现
 │   └── fixtures/
 │       └── full-palette-tokens.json # 完整配色逐 token 基准
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml         # 全历史密钥扫描与 Node 24 检查
+│   └── dependabot.yml     # 每周依赖更新
 ├── README.md              # 英文指南
 ├── README.zh-CN.md        # 本中文指南
 ├── AGENTS.md              # 仓库维护与验证约定

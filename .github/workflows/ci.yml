@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Second line of defense: the local pre-commit hook can be bypassed, so CI
+  # scans the complete commit history for committed secrets.
+  gitleaks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Avoid gitleaks 8.30.x, whose release had a detection regression.
+          GITLEAKS_VERSION: 8.29.1
+
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install locked dependencies
+        run: npx --yes pnpm@11.28.5 install --frozen-lockfile
+
+      - name: Syntax checks and tests
+        run: npm run check
+
+      - name: Check committed whitespace
+        run: git diff --check HEAD^ HEAD

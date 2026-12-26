@@ -24,6 +24,24 @@ test('manifest keeps the local bundle identity and DSH declarations', () => {
   assert.ok(manifest.engines.dsh.length > 0)
 })
 
+test('repository and package declare the MIT license', () => {
+  assert.equal(manifest.license, 'MIT')
+  assert.equal(manifest.repository.type, 'git')
+  assert.equal(manifest.repository.url, 'git+https://github.com/shawn-0106t/dsh-theme-pack.git')
+  assert.equal(manifest.homepage, 'https://github.com/shawn-0106t/dsh-theme-pack#readme')
+  assert.equal(manifest.bugs.url, 'https://github.com/shawn-0106t/dsh-theme-pack/issues')
+
+  const license = read('LICENSE')
+  assert.match(license, /^MIT License\n\nCopyright \(c\) 2026 shawn-0106t\n/)
+  for (const phrase of [
+    'Permission is hereby granted, free of charge, to any person obtaining a copy',
+    'The above copyright notice and this permission notice shall be included in all',
+    'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND',
+  ]) {
+    assert.ok(license.includes(phrase), `LICENSE should include: ${phrase}`)
+  }
+})
+
 test('manifest keeps the minimal dependency set and valid test scripts', () => {
   assert.deepEqual(Object.keys(manifest.dependencies), ['@deepseek-ai/schemastery'])
   assert.equal(manifest.dependencies['@deepseek-ai/schemastery'], '~3.19.0')
