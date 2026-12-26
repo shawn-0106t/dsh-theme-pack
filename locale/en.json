@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Theme picker",
+    "description": "Switch the interface between Claude Code, Kimi app, GitHub and Quota Tray themes. Open Settings → Themes to choose.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

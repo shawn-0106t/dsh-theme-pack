@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "主题选择器",
+    "description": "在 Claude Code、Kimi app、GitHub 与 Quota Tray 四套界面主题之间切换。打开“设置 → 主题”选择。",
+    "detail": "docs/DETAIL.md"
+  }
+}
