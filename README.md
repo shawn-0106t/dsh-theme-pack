@@ -72,6 +72,7 @@ theme/
 │   └── DETAIL.en.md       # English detail document
 ├── README.md              # This guide
 ├── README.zh-CN.md        # Chinese guide
+├── AGENTS.md              # Repository maintenance and verification rules
 ├── .gitignore             # Excludes dependencies and local secrets
 ├── .gitattributes         # Enforces LF line endings
 └── node_modules/          # Installed locally and ignored by Git

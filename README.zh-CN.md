@@ -72,6 +72,7 @@ theme/
 │   └── DETAIL.en.md       # 英文详情文档
 ├── README.md              # 英文指南
 ├── README.zh-CN.md        # 本中文指南
+├── AGENTS.md              # 仓库维护与验证约定
 ├── .gitignore             # 排除依赖与本机敏感文件
 ├── .gitattributes         # 统一使用 LF 行尾
 └── node_modules/          # 本地安装，Git 忽略
