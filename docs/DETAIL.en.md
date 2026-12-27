@@ -39,3 +39,5 @@ Themes follow **Settings → General → Appearance** (Light / Dark / System); t
 
 Disable or remove the bundle on the **Plugins** page. Disabling removes the override layer immediately and the interface returns to the DSH default theme; the saved `theme` value stays in Host Config and is used again after re-enabling.
 
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+

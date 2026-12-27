@@ -97,4 +97,6 @@ theme/
 
 ---
 
-Author: ___ ｜ Last updated: 2026-12-26
+Author: Shawn Qi (@shawn-0106t) ｜ Last updated: 2026-12-27
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
