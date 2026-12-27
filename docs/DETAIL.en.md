@@ -33,7 +33,7 @@ Themes follow **Settings → General → Appearance** (Light / Dark / System); t
 - `--dsw-alias-button-info-fill` serves two opposing roles in DSH: the white-label fill of the send button and the text color of the 11px “Recommended” chip. Quota Tray keeps the text side legible, so the send arrow lands near 2.19 in dark mode (DSH's own dark value scores 2.32 — the same trade-off).
 - The one surface Quota Tray touches is the chip wash `--dsw-specific-sidebar-nav-item-active-accent`: DSH tints it pale blue in light mode, which would pair a blue wash with plum text, so it takes a pale plum (`#eae6f1`). In dark mode DSH already uses a neutral gray (`#353638`), so that value is kept.
 - Third-party override layers do not participate in the built-in Appearance persistence schema; the selection lives in this plugin's own `theme-pack` Host Config.
-- The plugin directory contains `node_modules` (`@deepseek-ai/schemastery@3.19.0`) because local bundles are link-installed. Moving or deleting the directory breaks the plugin; run `pnpm install` again after re-installing.
+- The plugin directory contains `node_modules` (`@deepseek-ai/schemastery@3.20.1`) because local bundles are link-installed. Moving or deleting the directory breaks the plugin; run `pnpm install` again after re-installing.
 
 ## Uninstall
 

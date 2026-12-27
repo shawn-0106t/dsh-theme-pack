@@ -32,7 +32,7 @@
 - `--dsw-alias-button-info-fill` 在 DSH 里既当白字填充（发送按钮）又当颜色文字（「Recommended」徽标字色）：两者对比度要求相反，Quota Tray 选择保住文字一侧，深色下白箭头对比度约 2.19（DSH 自带深色为 2.32，属同一取舍）。
 - Quota Tray 唯一动到的表面是徽标底色 `--dsw-specific-sidebar-nav-item-active-accent`：DSH 浅色给它的是淡蓝底，配梅紫字会变成蓝底紫字，所以换成本色相的淡梅底（`#eae6f1`）；深色该项在 DSH 里本就是中性灰（`#353638`），原值保留。
 - 第三方主题层不参与内置 Appearance 的持久化 schema；选择值保存在本插件自己的 `theme-pack` 配置字段（Host settings 文档）。
-- 插件目录内带 `node_modules`（`@deepseek-ai/schemastery@3.19.0`），因为本地目录是 link 安装；移动或删除目录会使插件失效。重新安装时执行一次 `pnpm install`。
+- 插件目录内带 `node_modules`（`@deepseek-ai/schemastery@3.20.1`），因为本地目录是 link 安装；移动或删除目录会使插件失效。重新安装时执行一次 `pnpm install`。
 
 ## 卸载
 
