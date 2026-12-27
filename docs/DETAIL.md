@@ -28,7 +28,7 @@
 ## 已知限制
 
 - 主题由 `ctx.theme.overrideTokens` 叠加在当前 light/dark 主题上。Claude Code / Kimi app / GitHub 三套完整主题各覆盖 103 个 token，包括 `--dsw-alias-*` 以及少量没有 alias 的表面 token（`--dsw-menu-surface-fill`、`--dsw-specific-menu`、`--dsw-specific-input-major`、`--dsw-specific-bubble` 等）；Quota Tray 是只换强调色的主题，仅覆盖 14 个 token，其余全部沿用 DSH 默认。这些名称随 DSH 版本变化，升级后需复查。
-- 不覆盖 `--dsw-static-*`。三套完整主题把语义色（error/success/warn）做同色相适配；Quota Tray 的语义色完全沿用 DSH 默认。当前验证版本：DSH theme 0.2.2-rc.5。
+- 不覆盖 `--dsw-static-*`。三套完整主题把语义色（error/success/warn）做同色相适配；Quota Tray 的语义色完全沿用 DSH 默认。当前验证版本：DSH theme 0.4.0-rc.1。
 - `--dsw-alias-button-info-fill` 在 DSH 里既当白字填充（发送按钮）又当颜色文字（「Recommended」徽标字色）：两者对比度要求相反，Quota Tray 选择保住文字一侧，深色下白箭头对比度约 2.19（DSH 自带深色为 2.32，属同一取舍）。
 - Quota Tray 唯一动到的表面是徽标底色 `--dsw-specific-sidebar-nav-item-active-accent`：DSH 浅色给它的是淡蓝底，配梅紫字会变成蓝底紫字，所以换成本色相的淡梅底（`#eae6f1`）；深色该项在 DSH 里本就是中性灰（`#353638`），原值保留。
 - 第三方主题层不参与内置 Appearance 的持久化 schema；选择值保存在本插件自己的 `theme-pack` 配置字段（Host settings 文档）。
