@@ -15,8 +15,8 @@
 
 ## 前置准备
 
-- 支持本地 bundle 的 DeepSeek Harness。包内 `engines.dsh` 声明为 `>=0.2.2-rc.5 <0.3.0`。
-- 用于恢复锁定依赖的 Node.js 与 pnpm 11.28.5。本次导入环境为 Node.js 24.22.3、DSH 0.3.0-rc.5。
+- 支持本地 bundle 的 DeepSeek Harness。包内 `engines.dsh` 声明为 `^0.4.0-rc.1`。
+- 用于恢复锁定依赖的 Node.js 与 pnpm 11.28.5。当前验证环境为 Node.js 24.22.3、DSH 0.4.0-rc.1。
 - 不需要账号、API Key 或环境变量。
 
 ```bash

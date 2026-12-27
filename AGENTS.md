@@ -93,5 +93,5 @@ npx --yes pnpm@11.28.5 install --frozen-lockfile
 ## DSH 版本与测试提醒
 
 - 声明的兼容范围在 `package.json` 的 `engines.dsh`；实际运行版本用 DSH Runtime 查询，不要从旧文档、profile `node_modules` 或本仓库的 `package.json` 推测当前版本。
-- 当前代码曾在本机 DSH `0.3.0-rc.5` 中完成“设置 → 主题”显示与 `kimi-app` 选中态复核。升级 DSH 后应重新检查 token 名、对比度取舍与真实主题页；不要在没有证据时把新版本写入“已验证”。
+- 当前代码已在本机 DSH `0.4.0-rc.1` 中完成“设置 → 主题”实测：入口可见、原 `kimi-app` 选中态正确；五套主题在浅色与深色外观下均即时切换；恢复 Kimi app 后 `F5` 刷新仍保持，已还原为 Kimi app 与原“跟随系统”外观。升级 DSH 后应重新检查 token 名、对比度取舍与真实主题页；不要在没有证据时把新版本写入“已验证”。
 - 主题覆盖的是 DSH 私有 CSS token，可能随上游版本变化；现有测试锁定配置枚举、完整配色的逐 token 基准（`test/fixtures/full-palette-tokens.json`）、Quota Tray 的 accent-only 覆盖、持久化回退、默认主题不创建覆盖层，并检查设置页的渲染、点击、只读状态和选中态。修改配色时同步更新该 fixture 与测试，新增测试也应优先断言这些稳定行为，少写脆弱的整页样式快照。

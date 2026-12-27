@@ -45,7 +45,7 @@
     "@deepseek-ai/schemastery": "~3.20.1"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.5 <0.3.0"
+    "dsh": "^0.4.0-rc.1"
   },
   "scripts": {
     "test": "node --test test/host.test.js test/client.test.js test/package.test.js",

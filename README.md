@@ -15,8 +15,8 @@ A local DeepSeek Harness Web interface theme pack. It adds a **Settings → Them
 
 ## Prerequisites
 
-- DeepSeek Harness with support for local bundles. The package declares `engines.dsh` as `>=0.2.2-rc.5 <0.3.0`.
-- Node.js and pnpm 11.28.5 to restore the locked dependencies. This import was taken from an environment running Node.js 24.22.3 and DSH 0.3.0-rc.5.
+- DeepSeek Harness with support for local bundles. The package declares `engines.dsh` as `^0.4.0-rc.1`.
+- Node.js and pnpm 11.28.5 to restore the locked dependencies. The current verified environment is Node.js 24.22.3 and DSH 0.4.0-rc.1.
 - No account, API key, or environment variable is required.
 
 ```bash
