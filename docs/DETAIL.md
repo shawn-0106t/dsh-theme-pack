@@ -38,3 +38,5 @@
 
 在 **插件** 页停用或移除此 bundle。停用后覆盖层立即移除，界面回到 DSH 默认主题；Host 配置中的 `theme` 值会保留，重新启用时继续使用。
 
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+
